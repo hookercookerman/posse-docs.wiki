@@ -131,6 +131,48 @@ grpc_tools_node_protoc \
   ${FILE_PATHS}
 ```
 
+```typescript
+import { GrpcRequestContext } from 'client/grpc-request'
+import { createMetadata } from 'client/metadata-factory'
+import { CONFIG } from 'constants/config'
+import { GrpcUnaryError } from 'client/grpc'
+import { credentials } from 'grpc'
+import { Chicken } from 'client/chicken_service/model/chicken'
+import { ChickenError } from 'client/chicken_service/error/chicken_error'
+import { toChickenModel } from 'client/chicken_service/transformer/card'
+import { ChickenServiceClient } from 'client/chicken_service/__generated__/chicken_service_grpc_pb'
+import { FetchChickenRequest } from 'client/chicken_service/__generated__/chicken_service_pb';
+
+const chickenClient = new ChickenServiceClient(CONFIG.services.chicken, credentials.createInsecure())
+
+interface FetchChickenParams {
+  id: number
+}
+
+export function fetchChicken(
+  params: FetchChickenParams,
+  context: GrpcRequestContext,
+): Promise<Chicken[]> {
+  const metadata = createMetadata(context)
+  const request = new FetchChickenRequest()
+
+  request.setId(params.id)
+
+  return new Promise<Chicken>((resolve, reject) => {
+    chickenClient.fetchChicken(request, metadata, (e, response) => {
+      if (e) {
+        const error = (e as any) as GrpcUnaryError
+        return reject(new ChickenError(error.code, 'Failed to fetch chicken.'))
+      }
+
+      const chicken = toChickenModel(response.getChicken())
+
+      return resolve(chicken)
+    })
+  })
+}
+```
+
 
 
 ```txt
