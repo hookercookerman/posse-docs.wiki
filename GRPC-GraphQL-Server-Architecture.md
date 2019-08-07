@@ -61,3 +61,14 @@ new ApolloServer({
   },
 })
 ```
+
+### . Generating Protos
+
+Generating TypeScript types from a GraphQL schema
+One of the most powerful features offered by GraphQL is introspection. The ability to understand the structure of an entire API through a single query. The kind people at Apollo provide a library called graphql-tools which, given an endpoint, converts a schema into an equivalent JSON interpretation.
+Once you have a JSON file, you can use GraphQL Code Generator, alongside its TypeScript plugin, to generate a TypeScript definition (d.ts) file from the schema.json file.
+The downside of the tools above is that they rely on a running instance of the server. It’s annoying to have to remember to start the server everytime we want to regenerate the types; so we created a (slightly primitive)bash script to “automate” the process.
+Spin up a server in a background processs.
+Introspect the schema and generate the schema.json file.
+Kill the server.
+Generate TypeScript definitions from the schema.json file.
