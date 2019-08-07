@@ -1,5 +1,6 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
+  * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
   * [Usage](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage)
     * [Tutorial mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Tutorial-mode)
     * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
