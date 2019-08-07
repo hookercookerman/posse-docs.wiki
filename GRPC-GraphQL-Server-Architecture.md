@@ -44,4 +44,20 @@
     ├── tools/                           # Generation tools
     └── ...
 ```
+Using Apollo for Contexts in terms of authentication why? not Koa 
 
+```zsh
+new ApolloServer({
+  typeDefs,
+  resolvers,
+  context: ({ req }: { req: Request }) => {
+    const token = getToken(req)
+    
+    if (token === null) {
+      throw new AuthenticationError('Failed to authenticate user')
+    }
+    
+    return { token }
+  },
+})
+```
