@@ -173,7 +173,9 @@ export function fetchChicken(
 }
 ```
 
+### . More on GraphQL
 
+https://medium.com/the-guild/authentication-and-authorization-in-graphql-and-how-graphql-modules-can-help-fadc1ee5b0c2
 
 ```txt
 Creating a TypeScript API that consumes gRPC and GraphQL via generated types
