@@ -13,8 +13,7 @@ Name ID Format: EMAIL
 Next => Add New Mapping
 "groups", SAML, groups
 
-> 
-Name ID Primary Email, Name ID Format EMAIL
+> Name ID Primary Email, Name ID Format EMAIL
 
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
