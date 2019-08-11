@@ -13,7 +13,22 @@ Name ID Format: EMAIL
 Next => Add New Mapping
 "groups", SAML, groups
 
+
 > Name ID Primary Email, Name ID Format EMAIL
+
+eu-west-1.corp.holidayfox.ninja
+
+## Setting Keycloak
+
+* Set ACS URL to https://keycloak.eu-west-2.corp.cathex.io/auth/realms/master/broker/cathex-saml/endpoint
+
+* Set Entity ID to https://keycloak.eu-west-2.corp.cathex.io/auth/realms/master
+
+* Leave Signed Response unchecked (edited)
+
+* Name ID Primary Email, Name ID Format EMAIL
+
+You do not need to download the IdP Metadata, it is the same as for Teleport
 
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
