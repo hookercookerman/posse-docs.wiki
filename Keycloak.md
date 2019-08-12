@@ -45,3 +45,1280 @@ To setup inside keycloak
 Accessing logs
 
   kubectl -n kube-system logs deployments/key-gate-alertmanager
+
+
+### FULL HELM OUTPUT
+
+ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-dashboard
++   labels:
++     app.kubernetes.io/name: key-gate-dashboard
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-dashboard
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-dashboard
++     app.kubernetes.io/instance: key-gate-dashboard
+kube-system, key-gate-dashboard, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-dashboard
++   labels:
++     app.kubernetes.io/name: key-gate-dashboard
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-dashboard
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "842b8e6658039de056b597f16f58c7f19aba860dd168dfcb"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-dashboard
++       app.kubernetes.io/instance: key-gate-dashboard
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-dashboard
++         app.kubernetes.io/instance: key-gate-dashboard
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "842b8e6658039de056b597f16f58c7f19aba860dd168dfcb"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-dashboard
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=https://kubernetes-dashboard.kube-system.svc.cluster.local
++             - --skip-upstream-tls-verify=true
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=kube-admin,dashboard|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++           envFrom:
++             - secretRef:
++                 name: key-gate-dashboard
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-dashboard, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-dashboard
++   labels:
++     app.kubernetes.io/name: key-gate-dashboard
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-dashboard
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Kubernetes Dashboard
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "dashboard.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-dashboard-tls
++   rules:
++     - host: "dashboard.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-dashboard
++               servicePort: http
+kube-system, key-gate-dashboard, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-dashboard
++   labels:
++     app.kubernetes.io/name: key-gate-dashboard
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-dashboard
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-dashboard, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-dashboard
++   labels:
++     app.kubernetes.io/name: key-gate-dashboard
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-dashboard
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-alertmanager, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-alertmanager
++   labels:
++     app.kubernetes.io/name: key-gate-alertmanager
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-alertmanager
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-alertmanager
++     app.kubernetes.io/instance: key-gate-alertmanager
+kube-system, key-gate-alertmanager, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-alertmanager
++   labels:
++     app.kubernetes.io/name: key-gate-alertmanager
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-alertmanager
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "50bf0fa94cc88ff83b005a384e18eb29d2a916db1be57d27"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-alertmanager
++       app.kubernetes.io/instance: key-gate-alertmanager
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-alertmanager
++         app.kubernetes.io/instance: key-gate-alertmanager
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "50bf0fa94cc88ff83b005a384e18eb29d2a916db1be57d27"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-alertmanager
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=http://prometheus-operator-alertmanager.monitoring.svc.cluster.local:9093
++             - --skip-upstream-tls-verify=true
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=user,alertmanager|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++           envFrom:
++             - secretRef:
++                 name: key-gate-alertmanager
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-alertmanager, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-alertmanager
++   labels:
++     app.kubernetes.io/name: key-gate-alertmanager
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-alertmanager
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Alert Manager
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "alertmanager.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-alertmanager-tls
++   rules:
++     - host: "alertmanager.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-alertmanager
++               servicePort: http
+kube-system, key-gate-alertmanager, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-alertmanager
++   labels:
++     app.kubernetes.io/name: key-gate-alertmanager
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-alertmanager
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-alertmanager, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-alertmanager
++   labels:
++     app.kubernetes.io/name: key-gate-alertmanager
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-alertmanager
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-forecastle, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-forecastle
++   labels:
++     app.kubernetes.io/name: key-gate-forecastle
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-forecastle
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "230783abc1fb1036db28bece04465c0792a7200ec9c235a3"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-forecastle
++       app.kubernetes.io/instance: key-gate-forecastle
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-forecastle
++         app.kubernetes.io/instance: key-gate-forecastle
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "230783abc1fb1036db28bece04465c0792a7200ec9c235a3"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-forecastle
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=http://forecastle.kube-system.svc.cluster.local
++             - --skip-upstream-tls-verify=false
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=kube-admin,user,portal|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++           envFrom:
++             - secretRef:
++                 name: key-gate-forecastle
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-forecastle, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-forecastle
++   labels:
++     app.kubernetes.io/name: key-gate-forecastle
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-forecastle
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "portal.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-forecastle-tls
++   rules:
++     - host: "portal.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-forecastle
++               servicePort: http
+kube-system, key-gate-forecastle, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-forecastle
++   labels:
++     app.kubernetes.io/name: key-gate-forecastle
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-forecastle
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-forecastle, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-forecastle
++   labels:
++     app.kubernetes.io/name: key-gate-forecastle
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-forecastle
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+kube-system, key-gate-forecastle, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-forecastle
++   labels:
++     app.kubernetes.io/name: key-gate-forecastle
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-forecastle
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-forecastle
++     app.kubernetes.io/instance: key-gate-forecastle
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-grafana, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-grafana
++   labels:
++     app.kubernetes.io/name: key-gate-grafana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-grafana
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-grafana, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-grafana
++   labels:
++     app.kubernetes.io/name: key-gate-grafana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-grafana
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+kube-system, key-gate-grafana, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-grafana
++   labels:
++     app.kubernetes.io/name: key-gate-grafana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-grafana
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-grafana
++     app.kubernetes.io/instance: key-gate-grafana
+kube-system, key-gate-grafana, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-grafana
++   labels:
++     app.kubernetes.io/name: key-gate-grafana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-grafana
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "5f6427de448e02f7b05df710696c5bd3b6e31da98484a4fd"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-grafana
++       app.kubernetes.io/instance: key-gate-grafana
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-grafana
++         app.kubernetes.io/instance: key-gate-grafana
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "5f6427de448e02f7b05df710696c5bd3b6e31da98484a4fd"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-grafana
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=http://prometheus-operator-grafana.monitoring.svc.cluster.local
++             - --skip-upstream-tls-verify=true
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=user,grafana|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++             - --enable-token-header=false
++             - --enable-authorization-header=false
++             - --enable-authorization-cookies=false
++           envFrom:
++             - secretRef:
++                 name: key-gate-grafana
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-grafana, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-grafana
++   labels:
++     app.kubernetes.io/name: key-gate-grafana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-grafana
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Grafana
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "grafana.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-grafana-tls
++   rules:
++     - host: "grafana.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-grafana
++               servicePort: http
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-kubecost, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-kubecost
++   labels:
++     app.kubernetes.io/name: key-gate-kubecost
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kubecost
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-kubecost, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-kubecost
++   labels:
++     app.kubernetes.io/name: key-gate-kubecost
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kubecost
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+kube-system, key-gate-kubecost, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-kubecost
++   labels:
++     app.kubernetes.io/name: key-gate-kubecost
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kubecost
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-kubecost
++     app.kubernetes.io/instance: key-gate-kubecost
+kube-system, key-gate-kubecost, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-kubecost
++   labels:
++     app.kubernetes.io/name: key-gate-kubecost
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kubecost
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "67d40a69cefab63c09ffac9fd11a28f8182b1425a9356f14"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-kubecost
++       app.kubernetes.io/instance: key-gate-kubecost
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-kubecost
++         app.kubernetes.io/instance: key-gate-kubecost
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "67d40a69cefab63c09ffac9fd11a28f8182b1425a9356f14"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-kubecost
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=http://kubecost-cost-analyzer.monitoring.svc.cluster.local:9090
++             - --skip-upstream-tls-verify=true
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=user,kubecost|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++             - --enable-token-header=false
++             - --enable-authorization-header=false
++             - --enable-authorization-cookies=false
++           envFrom:
++             - secretRef:
++                 name: key-gate-kubecost
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-kubecost, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-kubecost
++   labels:
++     app.kubernetes.io/name: key-gate-kubecost
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kubecost
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Kubecost
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "kubecost.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-kubecost-tls
++   rules:
++     - host: "kubecost.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-kubecost
++               servicePort: http
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-prometheus, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-prometheus
++   labels:
++     app.kubernetes.io/name: key-gate-prometheus
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-prometheus
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-prometheus, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-prometheus
++   labels:
++     app.kubernetes.io/name: key-gate-prometheus
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-prometheus
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+kube-system, key-gate-prometheus, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-prometheus
++   labels:
++     app.kubernetes.io/name: key-gate-prometheus
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-prometheus
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-prometheus
++     app.kubernetes.io/instance: key-gate-prometheus
+kube-system, key-gate-prometheus, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-prometheus
++   labels:
++     app.kubernetes.io/name: key-gate-prometheus
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-prometheus
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "34befa9d2ea39211432d54cf0663aa0736e43341b528be9d"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-prometheus
++       app.kubernetes.io/instance: key-gate-prometheus
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-prometheus
++         app.kubernetes.io/instance: key-gate-prometheus
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "34befa9d2ea39211432d54cf0663aa0736e43341b528be9d"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-prometheus
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=http://prometheus-operator-prometheus.monitoring.svc.cluster.local:9090
++             - --skip-upstream-tls-verify=true
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=user,prometheus|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++             - --enable-token-header=false
++             - --enable-authorization-header=false
++             - --enable-authorization-cookies=false
++           envFrom:
++             - secretRef:
++                 name: key-gate-prometheus
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+kube-system, key-gate-prometheus, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-prometheus
++   labels:
++     app.kubernetes.io/name: key-gate-prometheus
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-prometheus
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Prometheus
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "prometheus.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-prometheus-tls
++   rules:
++     - host: "prometheus.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-prometheus
++               servicePort: http
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+********************
+
+        Release was not present in Helm.  Diff will show entire contents as new.
+
+********************
+kube-system, key-gate-kibana, Ingress (extensions) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/ingress.yaml
++ apiVersion: extensions/v1beta1
++ kind: Ingress
++ metadata:
++   name: key-gate-kibana
++   labels:
++     app.kubernetes.io/name: key-gate-kibana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kibana
++     app.kubernetes.io/managed-by: Tiller
++   annotations:
++     external-dns.alpha.kubernetes.io/target: ingress.eu-west-1.corp.holidayfox.ninja
++     external-dns.alpha.kubernetes.io/ttl: "60"
++     forecastle.stakater.com/appName: Kibana
++     forecastle.stakater.com/expose: "true"
++     kubernetes.io/ingress.class: nginx
++     kubernetes.io/tls-acme: "true"
++     nginx.ingress.kubernetes.io/app-root: /_plugin/kibana/app/kibana
++     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
++     
++ spec:
++   tls:
++     - hosts:
++         - "kibana.eu-west-1.corp.holidayfox.ninja"
++       secretName: key-gate-kibana-tls
++   rules:
++     - host: "kibana.eu-west-1.corp.holidayfox.ninja"
++       http:
++         paths:
++           - path: /
++             backend:
++               serviceName: key-gate-kibana
++               servicePort: http
+kube-system, key-gate-kibana, Secret (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/secrets.yaml
++ apiVersion: v1
++ kind: Secret
++ metadata:
++   name: key-gate-kibana
++   labels:
++     app.kubernetes.io/name: key-gate-kibana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kibana
++     app.kubernetes.io/managed-by: Tiller
++ data:
++   CLIENT_ID: "a3ViZXJuZXRlcw=="
++   CLIENT_SECRET: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFFZFU2V3A4VDc0TkVabWMrdWE5bjkyQUFBQWd6Q0JnQVlKS29aSWh2Y05BUWNHb0hNd2NRSUJBREJzQmdrcWhraUc5dzBCQndFd0hnWUpZSVpJQVdVREJBRXVNQkVFREtPUDFDdE5pVXpVdDFwQVBBSUJFSUEvZVRyTnkrK1c5TEVlM0ZQZ2VyTFhVVDdlUmZ5NmhzZzRzd2hCamF6SHMweXRvOE0xR1ptbFpuVlZpSldtWVFscWx5NG83NEpqZDhkRjJGTHIwems1"
++   ENCRYPTION_KEY: "QVFJQ0FIaFZNblRzb3Z0MEVlUk1qS2psTXdsT1hlVVp6SG9WNmQ1akxoR0JJREp0dEFHUFhTUE0vVlJ2TUpmR29vN2g2Sjl3QUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNVHFGL3pFdmdPNms3em1ubEFnRVFnRHU3TWJZb1JhcG9qaG9LSnBkT2Ixb3JXSG1wOWZyV2lCR1B2Y2syUVdlUU9yTzlUdWx5Tjh6M1lxcC9IbmQ4QzNjaWFGR25wRERQTUdBaHp3PT0="
+kube-system, key-gate-kibana, ServiceAccount (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/rbac.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: key-gate-kibana
++   labels:
++     app.kubernetes.io/name: key-gate-kibana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kibana
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/version: "4.8.0.Final"
+kube-system, key-gate-kibana, Service (v1) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: key-gate-kibana
++   labels:
++     app.kubernetes.io/name: key-gate-kibana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kibana
++     app.kubernetes.io/managed-by: Tiller
++ spec:
++   type: ClusterIP
++   ports:
++     - port: 80
++       targetPort: http
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: key-gate-kibana
++     app.kubernetes.io/instance: key-gate-kibana
+kube-system, key-gate-kibana, Deployment (apps) has been added:
+- 
++ # Source: keycloak-gatekeeper/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: key-gate-kibana
++   labels:
++     app.kubernetes.io/name: key-gate-kibana
++     helm.sh/chart: keycloak-gatekeeper-1.2.1
++     app.kubernetes.io/instance: key-gate-kibana
++     app.kubernetes.io/managed-by: Tiller
++     app.kubernetes.io/configuration-checksum: "80146e6bd4f4b77e47949c04cb6b8116d91ebf66441e8a6f"
++     app.kubernetes.io/version: "4.8.0.Final"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: key-gate-kibana
++       app.kubernetes.io/instance: key-gate-kibana
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: key-gate-kibana
++         app.kubernetes.io/instance: key-gate-kibana
++         app.kubernetes.io/version: "4.8.0.Final"
++       annotations:
++         checksum/config: "80146e6bd4f4b77e47949c04cb6b8116d91ebf66441e8a6f"
++         prometheus.io/scrape: "true"
++         prometheus.io/path: "/oauth/metrics"
++         prometheus.io/port: "3000"
++     spec:
++       serviceAccountName: key-gate-kibana
++       containers:
++         - name: keycloak-gatekeeper
++           image: "keycloak/keycloak-gatekeeper:5.0.0"
++           imagePullPolicy: IfNotPresent
++           args:
++             - --listen=0.0.0.0:3000
++             - --discovery-url=https://keycloak.eu-west-1.corp.holidayfox.ninja/auth/realms/master
++             - --client-id=$(CLIENT_ID)
++             - --client-secret=$(CLIENT_SECRET)
++             - --upstream-url=https://vpc-cathex-corp-elasticsearch-jivhipclvo5dvcbjzrac7j42rm.eu-west-2.es.amazonaws.com/_plugin/kibana/
++             - --skip-upstream-tls-verify=false
++             - --enable-default-deny=true
++             - --enable-logging=false
++             - --enable-refresh-tokens=true
++             - --enable-session-cookies=false
++             - --enable-encrypted-token
++             - --encryption-key=$(ENCRYPTION_KEY)
++             - --resources=uri=/*|roles=user,kibana|require-any-role=true
++             - --scopes="roles"
++             - --enable-metrics
++             - --enable-token-header=false
++             - --enable-authorization-header=false
++             - --enable-authorization-cookies=false
++           envFrom:
++             - secretRef:
++                 name: key-gate-kibana
++                 optional: false
++           ports:
++             - name: http
++               containerPort: 3000
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           readinessProbe:
++             httpGet:
++               path: /oauth/health
++               port: http
++           securityContext:
++             allowPrivilegeEscalation: false
++             readOnlyRootFilesystem: true
++             runAsNonRoot: true
++             runAsUser: 1000
++             runAsGroup: 1000
++           resources:
++             limits:
++               cpu: 100m
++               memory: 128Mi
++             requests:
++               cpu: 10m
++               memory: 10Mi
+identified at least one change, exiting with non-zero exit code (detailed-exitcode parameter enabled)
+
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Upgrading gabibbo97/keycloak-gatekeeper
+Release "key-gate-alertmanager" does not exist. Installing it now.
+NAME:   key-gate-alertmanager
+LAST DEPLOYED: Mon Aug 12 08:28:36 2019
+NAMESPACE: kube-system
+STATUS: DEPLOYED
+
+RESOURCES:
+==> v1/Deployment
+NAME                   READY  UP-TO-DATE  AVAILABLE  AGE
+key-gate-alertmanager  0/1    1           0          3s
+
+==> v1/Pod(related)
+NAME                                    READY  STATUS             RESTARTS  AGE
+key-gate-alertmanager-6dbd485f85-z5k8q  0/1    ContainerCreating  0         3s
+
+==> v1/Secret
+NAME                   TYPE    DATA  AGE
+key-gate-alertmanager  Opaque  3     3s
+
+==> v1/Service
+NAME                   TYPE       CLUSTER-IP     EXTERNAL-IP  PORT(S)  AGE
+key-gate-alertmanager  ClusterIP  100.65.134.31  <none>       80/TCP   3s
+
+==> v1/ServiceAccount
+NAME                   SECRETS  AGE
+key-gate-alertmanager  1        3s
+
+==> v1beta1/Ingress
+NAME                   HOSTS                                         ADDRESS  PORTS  AGE
+key-gate-alertmanager  alertmanager.eu-west-1.corp.holidayfox.ninja  80, 443  3s
+
+
+NOTES:
+To setup inside keycloak
+
+  1) Create client in Keycloak with protocol 'openid-connect' and access-type: 'confidential'
+  2) Add a redirect URL to https://alertmanager.eu-west-1.corp.holidayfox.ninja/oauth/callback
+  3) Get the client ID and secret
+
+Accessing logs
+
+  kubectl -n kube-system logs deployments/key-gate-alertmanager
+
+
