@@ -32,3 +32,16 @@ You do not need to download the IdP Metadata, it is the same as for Teleport
 
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
+
+### Output from running HELM gatekeeper
+
+NOTES:
+To setup inside keycloak
+
+  1) Create client in Keycloak with protocol 'openid-connect' and access-type: 'confidential'
+  2) Add a redirect URL to https://alertmanager.eu-west-1.corp.holidayfox.ninja/oauth/callback
+  3) Get the client ID and secret
+
+Accessing logs
+
+  kubectl -n kube-system logs deployments/key-gate-alertmanager
