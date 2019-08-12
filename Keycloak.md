@@ -13,7 +13,6 @@ Name ID Format: EMAIL
 Next => Add New Mapping
 "groups", SAML, groups
 
-
 > Name ID Primary Email, Name ID Format EMAIL
 
 eu-west-1.corp.holidayfox.ninja
@@ -32,6 +31,39 @@ You do not need to download the IdP Metadata, it is the same as for Teleport
 
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
+
+### Checka HELM LIST
+
+alb-ingress                     3               Mon Jul 22 17:48:14 2019        DEPLOYED        aws-alb-ingress-controller-0.1.4        v1.0.1          kube-system 
+cert-manager                    4               Mon Jul 22 17:46:42 2019        DEPLOYED        cert-manager-v0.7.0                     v0.7.0          cert-manager
+cost-analyzer-model             3               Wed Jul 17 21:00:43 2019        DEPLOYED        raw-0.2.3                               0.2.3           monitoring  
+dns                             4               Mon Jul 22 17:47:46 2019        DEPLOYED        external-dns-1.7.4                      0.5.13          kube-system 
+fluentd-elasticsearch-aws       14              Mon Jul 22 17:47:34 2019        DEPLOYED        fluentd-kubernetes-aws-0.1.0            1.4.2           monitoring  
+forecastle                      3               Mon Jul 22 17:49:25 2019        DEPLOYED        forecastle-v1.0.22                                      kube-system 
+heapster                        3               Mon Jul 22 17:49:03 2019        DEPLOYED        heapster-0.2.10                         1.3.0           kube-system 
+ingress                         5               Thu Jul 25 19:15:44 2019        DEPLOYED        nginx-ingress-0.25.1                    0.17.1          kube-system 
+ingress-backend                 5               Thu Jul 25 19:15:40 2019        DEPLOYED        nginx-default-backend-0.3.0                             kube-system 
+ingress-monitoring              4               Mon Jul 22 17:48:40 2019        DEPLOYED        monochart-0.10.0                        0.10.0          monitoring  
+key-gate-alertmanager           32              Mon Jul 22 17:49:35 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-dashboard              43              Mon Jul 22 17:49:33 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-forecastle             38              Mon Jul 22 17:49:35 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-grafana                32              Mon Jul 22 17:49:33 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-kibana                 19              Mon Jul 22 17:49:33 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-kubecost               29              Mon Jul 22 17:49:34 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+key-gate-prometheus             21              Mon Jul 22 17:49:34 2019        DEPLOYED        keycloak-gatekeeper-1.2.1               4.8.0.Final     kube-system 
+keycloak                        6               Mon Jul 22 17:48:53 2019        DEPLOYED        keycloak-4.10.2                         5.0.0           kube-system 
+kiam                            16              Mon Jul 22 19:31:38 2019        DEPLOYED        kiam-2.1.0                              3               kube-system 
+kiam-tls                        17              Mon Jul 22 19:31:34 2019        DEPLOYED        raw-0.1.0                               0.1.0           kube-system 
+kubecost                        10              Mon Jul 22 17:49:51 2019        DEPLOYED        cost-analyzer-1.32.0                    1.32.0          monitoring  
+kubecost-dashboards             2               Wed May  8 04:51:17 2019        DEPLOYED        monochart-0.10.0                        0.10.0          monitoring  
+kubernetes-dashboard            5               Mon Jul 22 17:49:15 2019        DEPLOYED        kubernetes-dashboard-0.10.0             1.10.0          kube-system 
+oidc-role                       1               Wed May 22 16:46:08 2019        DEPLOYED        raw-0.2.3                               0.2.3           kube-system 
+prometheus-operator             5               Tue Jul 23 01:53:06 2019        DEPLOYED        prometheus-operator-5.5.0               0.29.0          monitoring  
+reloader                        4               Mon Jul 22 17:46:32 2019        DEPLOYED        reloader-v0.0.26                        v0.0.26         reloader    
+teleport-auth                   5               Mon Jul 22 17:47:55 2019        DEPLOYED        teleport-ent-auth-0.1.0                 3.1.8           teleport    
+teleport-proxy                  7               Mon Jul 22 17:48:05 2019        DEPLOYED        teleport-ent-proxy-0.3.0                3.2.2           teleport    
+tls                             3               Mon Jul 22 17:48:25 2019        DEPLOYED        kube-lego-0.4.2                         v0.1.6          kube-system 
+
 
 ### Output from running HELM gatekeeper
 
