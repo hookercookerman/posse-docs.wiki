@@ -9,3 +9,11 @@ treat --delete like a --selector, but for charts that should be deleted.
 helmfile --delete install=false sync 
 combination of the above two suggestions...
 helmfile --upsert install=true --delete install=false sync
+
+
+### Current Problems with these helmfiles
+
+1. I dont know what selector I can and cannot use!!! are these actual lables from the helmfiles!
+2. The sync of the repos is very slow; and does a sync for each helmfile for all its dependencies.
+3. Each one goes `Adding repo stable https://kubernetes-charts.storage.googleapis.com/`
+4. Possible to add local one first of these ?? 
