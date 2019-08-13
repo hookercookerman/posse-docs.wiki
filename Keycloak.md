@@ -79,7 +79,29 @@ Accessing logs
   kubectl -n kube-system logs deployments/key-gate-alertmanager
 
 ### NOTES
-
+```yaml
+  kubeAPIServer:                                                                  
+    admissionControl:                 
+    - NamespaceLifecycle           
+    - LimitRanger                  
+    - ServiceAccount               
+    - DefaultStorageClass          
+    - DefaultTolerationSeconds     
+    - MutatingAdmissionWebhook     
+    - ValidatingAdmissionWebhook 
+    - ResourceQuota              
+    - NodeRestriction               
+    - Priority                      
+    - Initializers                  
+    - DenyEscalatingExec                                                       
+    anonymousAuth: false                                                       
+    authorizationMode: RBAC                                                    
+    oidcClientID: kubernetes-staging                                           
+    oidcGroupsClaim: roles                                                     
+    oidcGroupsPrefix: 'oidc:'                                                  
+    oidcIssuerURL: https://keycloak.eu-west-2.corp.cathex.io/auth/realms/master
+    oidcUsernameClaim: email 
+```
 * you need to edit the cluster for dashboard not documented anywhere.
 
 oidcClientID: kubernetes-staging                                                  
