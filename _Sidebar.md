@@ -2,6 +2,7 @@
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
+  * [ElasticSearch ELK](https://github.com/hookercookerman/posse-docs/wiki/ElasticSearch)
   * [Usage](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage)
     * [Tutorial mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Tutorial-mode)
     * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
