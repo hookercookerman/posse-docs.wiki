@@ -3,8 +3,8 @@
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
   * [ElasticSearch ELK](https://github.com/hookercookerman/posse-docs/wiki/ElasticSearch)
-  * [Usage](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage)
-    * [Tutorial mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Tutorial-mode)
+  * Databases
+    * [DynamoDB](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Databases%3A-DyanmoDB)
     * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
     * [Command line modifiers](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Command-line-modifiers)
   * [Roadmap](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Roadmap)
