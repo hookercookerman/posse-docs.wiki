@@ -3,6 +3,7 @@
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
   * [ElasticSearch ELK](https://github.com/hookercookerman/posse-docs/wiki/ElasticSearch)
+  * [Atlantis Gitops](https://github.com/hookercookerman/posse-docs/wiki/gitops)
   * Databases
     * [DynamoDB](https://github.com/hookercookerman/posse-docs/wiki/Databases%3A-DyanmoDB)
     * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
