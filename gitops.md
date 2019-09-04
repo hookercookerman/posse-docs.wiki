@@ -1,3 +1,8 @@
+## Things to Note
+
+On deployment of Atlantis you need to kick a build for the code pipeline to use the Docker 
+image. so you need todo a release first; And also make sure that you create the right github tokens for the user in question as well.
+
 ```zsh
 #!/bin/bash
 
