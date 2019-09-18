@@ -2,6 +2,7 @@
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
+  * [Permissions](https://github.com/hookercookerman/posse-docs/wiki/permissions)
   * [ElasticSearch ELK](https://github.com/hookercookerman/posse-docs/wiki/ElasticSearch)
   * [Atlantis Gitops](https://github.com/hookercookerman/posse-docs/wiki/gitops)
   * Databases
