@@ -49,3 +49,10 @@ Check if Tiller is correctly installed by checking the output of kubectl get pod
 
 kubectl --namespace kube-system get pods | grep tiller
   tiller-deploy-2885612843-xrj5m   1/1       Running   0   4d
+
+## Helm Istio Install to Work locally 
+
+```zsh
+helm install install/kubernetes/helm/istio-init --name istio-init --namespace istio-system
+helm install install/kubernetes/helm/istio --name istio --namespace istio-system
+```
