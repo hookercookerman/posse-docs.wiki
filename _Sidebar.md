@@ -11,6 +11,7 @@
     * [DynamoDB](https://github.com/hookercookerman/posse-docs/wiki/Databases%3A-DyanmoDB)
     * [Init mode](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Init-mode)
     * [Command line modifiers](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Command-line-modifiers)
+  * [Tools](https://github.com/adriantanasa/github-wiki-sidebar/wiki/tools)
   * [Roadmap](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Roadmap)
   * Development Setups
     * [linux configs](https://github.com/hookercookerman/posse-docs/wiki/development-setups/linux)
