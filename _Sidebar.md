@@ -6,6 +6,7 @@
   * [Permissions](https://github.com/hookercookerman/posse-docs/wiki/permissions)
   * [monitoring](https://github.com/hookercookerman/posse-docs/wiki/monitoring)
   * [ElasticSearch ELK](https://github.com/hookercookerman/posse-docs/wiki/ElasticSearch)
+  * [Istio](https://github.com/hookercookerman/posse-docs/wiki/istio)
   * [Atlantis Gitops](https://github.com/hookercookerman/posse-docs/wiki/gitops)
   * Databases
     * [DynamoDB](https://github.com/hookercookerman/posse-docs/wiki/Databases%3A-DyanmoDB)
