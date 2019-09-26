@@ -1,5 +1,6 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
+  * [k8](https://github.com/hookercookerman/posse-docs/wiki/k8)
   * [minikube](https://github.com/hookercookerman/posse-docs/wiki/minikube)
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
