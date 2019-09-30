@@ -18,3 +18,6 @@
   * [Roadmap](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Roadmap)
   * Development Setups
     * [linux configs](https://github.com/hookercookerman/posse-docs/wiki/development-setups/linux)
+  * Holidayfox
+    * [elastic](https://github.com/hookercookerman/posse-docs/wiki/projects/holidayfox/elastic)
+   
