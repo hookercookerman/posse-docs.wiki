@@ -1,3 +1,5 @@
+> https://medium.com/@SkyscannerEng/using-elasticsearch-as-a-data-service-for-hotel-offers-10a5072f2f52
+
 Using ElasticSearch as a data service for hotel offers
 Skyscanner Engineering
 Skyscanner Engineering
