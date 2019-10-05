@@ -3,6 +3,7 @@
   * [k8](https://github.com/hookercookerman/posse-docs/wiki/k8)
   * [minikube](https://github.com/hookercookerman/posse-docs/wiki/minikube)
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
+  * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/kubernetes)
   * [Keycloak](https://github.com/hookercookerman/posse-docs/wiki/Keycloak)
   * [Permissions](https://github.com/hookercookerman/posse-docs/wiki/permissions)
   * [monitoring](https://github.com/hookercookerman/posse-docs/wiki/monitoring)
