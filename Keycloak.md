@@ -32,6 +32,14 @@ You do not need to download the IdP Metadata, it is the same as for Teleport
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
 
+### Kops OIDC Config!
+```yaml
+    oidcClientID: kubernetes-staging                                              
+    oidcGroupsClaim: roles                                                        
+    oidcGroupsPrefix: 'oidc:'                                                     
+    oidcIssuerURL: https://keycloak.eu-west-2.corp.cathex.io/auth/realms/master   
+    oidcUsernameClaim: email   
+```
 
 ### Client Scopes
 
