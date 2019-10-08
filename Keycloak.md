@@ -32,6 +32,34 @@ You do not need to download the IdP Metadata, it is the same as for Teleport
 jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
 
+
+### Client Scopes
+
+```shell
+/**
+ * Available variables: 
+ * user - the current user
+ * realm - the current realm
+ * token - the current token
+ * userSession - the current userSession
+ * keycloakSession - the current userSession
+ */
+
+// Work around bug 
+// https://issues.jboss.org/browse/KEYCLOAK-8954
+
+// add current client-id to token audience
+token.addAudience(token.getIssuedFor());
+
+// return token issuer as dummy result assigned to iss again
+token.getIssuer();
+```
+
+
+
+
+
+
 ### Checka HELM LIST
 
 alb-ingress                     3               Mon Jul 22 17:48:14 2019        DEPLOYED        aws-alb-ingress-controller-0.1.4        v1.0.1          kube-system 
