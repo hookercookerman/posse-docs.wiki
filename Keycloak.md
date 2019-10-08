@@ -33,6 +33,9 @@ jeremy  3 months ago
 You do not need to download the IdP Metadata, it is the same as for Teleport
 
 ### Kops OIDC Config!
+
+https://itnext.io/protect-kubernetes-dashboard-with-openid-connect-104b9e75e39c
+
 ```yaml
     oidcClientID: kubernetes-staging                                              
     oidcGroupsClaim: roles                                                        
