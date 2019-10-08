@@ -54,7 +54,19 @@ token.addAudience(token.getIssuedFor());
 // return token issuer as dummy result assigned to iss again
 token.getIssuer();
 ```
-
+```text
+Multivalued 
+ONOFF
+Token Claim Name 
+iss
+Claim JSON Type 
+Add to ID token 
+ONOFF
+Add to access token 
+ONOFF
+Add to userinfo 
+ONOFF
+```
 
 
 
