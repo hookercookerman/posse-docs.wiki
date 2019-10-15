@@ -66,3 +66,40 @@ spec:
           number: 443
       weight: 100
 ```
+```shell
+Egress to DynamoDB
+Finally, what we actually want to do, interact with DynamoDB. Allow this request with the following (modify AWS region as necessary):
+
+apiVersion: networking.istio.io/v1alpha3
+kind: ServiceEntry
+metadata:
+  name: dynamodb-service-entry
+spec:
+  hosts:
+  - dynamodb.us-east-1.amazonaws.com
+  ports:
+  - number: 443
+    name: https
+    protocol: HTTPS
+  resolution: DNS
+  location: MESH_EXTERNAL
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: aws-dynamodb-virtual-service
+spec:
+  hosts:
+  - dynamodb.us-east-1.amazonaws.com
+  tls:
+  - match:
+    - port: 443
+      sni_hosts:
+      - dynamodb.us-east-1.amazonaws.com
+    route:
+    - destination:
+        host: dynamodb.us-east-1.amazonaws.com
+        port:
+          number: 443
+      weight: 100
+```
