@@ -29,4 +29,40 @@ spec:
   location: MESH_EXTERNAL
 ```
 
+```shell
+Egress to IAM service
+Again, since we are using IAM for authentication, the AWS SDK will also send a request to sts.amazonaws.com which is the IAM Service. Let’s allow this request too. Note, this time it is HTTPS so we also need a VirtualService:
 
+apiVersion: networking.istio.io/v1alpha3
+kind: ServiceEntry
+metadata:
+  name: aws-sts-service-entry
+spec:
+  hosts:
+  - sts.amazonaws.com
+  ports:
+  - number: 443
+    name: https
+    protocol: HTTPS
+  resolution: DNS
+  location: MESH_EXTERNAL
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: aws-sts-virtual-service
+spec:
+  hosts:
+  - sts.amazonaws.com
+  tls:
+  - match:
+    - port: 443
+      sni_hosts:
+      - sts.amazonaws.com
+    route:
+    - destination:
+        host: sts.amazonaws.com
+        port:
+          number: 443
+      weight: 100
+```
