@@ -8,7 +8,7 @@
 | HELM_VERSION | 2.14.1-r0      |    
 | KUBE_CONTEXT | eu-west-2-corp-cathex-io      |   
 
-## Docker Config
+## Docker Config
 
 | Name        | Value           | 
 | ------------- |:-------------:| 
