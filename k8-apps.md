@@ -16,7 +16,11 @@
 | IMAGE_PULL_SECRET_REGISTRY      | r.cfcr.io      |   
 | IMAGE_PULL_SECRET_PASSWORD | ***** |
 | IMAGE_PULL_SECRET_USERNAME | ***** | 
-
+| GIT_TOKEN | **|
+| GIT_USERNAME | ** |
+| GITHUB_TOKEN | ** |
+| SLACK_CHANNEL | ** |
+| SLACK_WEBHOOK_URL | ** |
 
 ```yaml
 environments:
