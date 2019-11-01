@@ -1,3 +1,14 @@
+
+## Codefresh Build Configs
+
+| Name        | Value           | 
+| ------------- |:-------------:| 
+| BUILD_HARNESS_VERSION      | 0.23.0 |
+| CF_DOCKER_REPO_URL      | r.cfcr.io/cathex      |   
+| HELM_VERSION | 2.14.1-r0      |    
+| KUBE_CONTEXT | eu-west-2-corp-cathex-io      |   
+
+
 ```yaml
 environments:
   default:
