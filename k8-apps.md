@@ -182,4 +182,71 @@ releases:
 | ------------- |:-------------:| 
 | BASE_HOST      | eu-west-2.prod.cathex.io |
 | NGINX_INGRESS_CLASS      | nginx      |  
-| NGINX_INGRESS_HOSTNAME | ingress.eu-west-2.prod.cathex.io      |    
+| NGINX_INGRESS_HOSTNAME | ingress.eu-west-2.prod.cathex.io      |   
+
+```shell
+export NGINX_INGRESS_HOSTNAME=ingress.eu-west-2.staging.cathex.io
+export NGINX_INGRESS_KIND=DaemonSet
+# email address shown on nginx error pages
+export NGINX_INGRESS_SUPPORT_EMAIL=staging.system@checkatrade.com
+
+# Specify the error codes here that Nginx Ingress in the Kubernetes cluster will intercept and provide the error pages for
+# We want the app to provide custom error pages, so here we specify some codes that are not in use
+# Use different codes for client and server (otherwise, Nginx will complain)
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/418
+export NGINX_INGRESS_CUSTOM_CLIENTS_ERRORS=418
+export NGINX_INGRESS_CUSTOM_SERVER_ERRORS=599
+``` 
+
+> git::https://github.com/cloudposse/helmfiles.git@releases/nginx-ingress.yaml?ref=0.47.0
+
+```shell
+export OIDC_INGRESS_INSTALLED=true
+
+# OIDC_INGRESS_RULES is a semicolon separated list of rules to use
+# in protecting the services behind the ingress. Unfortunately,
+# the rules do not have access to the hostname, only the path part
+# of the URL, so it is pretty much all or nothing.
+# See https://github.com/gabibbo97/charts/tree/master/charts/keycloak-gatekeeper#fine-grained-rules-for-authentication
+# and https://www.keycloak.org/docs/latest/securing_apps/index.html#example-usage-and-configuration
+# for more information on configuring rules.
+export OIDC_INGRESS_RULES="uri=/*|roles=qa"
+
+# OIDC_INGRESS_HOST is the wildcard DNS name for everything protected by
+# oidc-ingress
+export OIDC_INGRESS_HOST="*.qa.cathex.io"
+
+# OIDC_INGRESS_PORTAL_TITLE is the display name for the page
+# listing all the services behind the OIDC ingress
+export OIDC_INGRESS_PORTAL_TITLE="QA Portal"
+
+# OIDC_INGRESS_PORTAL_TITLE is the DNS hostname for the page
+# listing all the services behind the OIDC ingress
+export OIDC_INGRESS_PORTAL_HOST="portal.qa.cathex.io"
+
+
+# OIDC_INGRESS_NGINX_CLASS is the ingress class other ingresses
+# will target to use this ingress
+export OIDC_INGRESS_NGINX_CLASS=oidc-ingress
+
+# OIDC_INGRESS_INGRESS_HOST is the hostname of the ingress
+# IN FRONT OF (on the internet side of) oidc-ingress
+export OIDC_INGRESS_INGRESS_HOST=${NGINX_INGRESS_HOSTNAME}
+# OIDC_INGRESS_INGRESS_HOST is the hostname of
+# the ingress BEHIND (protected by) oidc-ingress
+export OIDC_INGRESS_NGINX_HOST=oidc-ingress-nginx-controller.oidc-ingress.svc
+
+# Set OIDC_INGRESS_TLS_ENABLED to use TLS to access the
+# oidc-ingress. Required to keep authentication cookies safe.
+export OIDC_INGRESS_TLS_ENABLED=true
+
+# Kind of deployment for ngingx. DaemonSet is recommended so that
+# communication between nginx and services are all localhost.
+export OIDC_INGRESS_NGINX_KIND=DaemonSet
+# If using OIDC_INGRESS_NGINX_KIND=Deployment,
+# OIDC_INGRESS_NGINX_REPLICA_COUNT sets the number of replicas to use.
+# export OIDC_INGRESS_NGINX_REPLICA_COUNT=2
+
+export OIDC_INGRESS_NGINX_METRICS_ENABLED=true
+```
+
