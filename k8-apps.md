@@ -175,3 +175,11 @@ releases:
             memory: 200Mi
             cpu: 200m
 ```
+
+## Example Of Codefresh Configs
+
+| Name        | Value           | 
+| ------------- |:-------------:| 
+| BASE_HOST      | eu-west-2.prod.cathex.io |
+| NGINX_INGRESS_CLASS      | nginx      |  
+| NGINX_INGRESS_HOSTNAME | ingress.eu-west-2.prod.cathex.io      |    
