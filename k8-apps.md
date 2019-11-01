@@ -22,6 +22,15 @@
 | SLACK_CHANNEL | ** |
 | SLACK_WEBHOOK_URL | ** |
 
+## Prod Live Example Config
+
+| Name        | Value           | 
+| ------------- |:-------------:| 
+| BASE_HOST      | cathex.ninja |
+| NGINX_INGRESS_CLASS      | r.cfcr.io/cathex      |   
+| NGINX_INGRESS_HOSTNAME | ingress.eu-west-2.cathex.ninja      |    
+| KUBE_CONTEXT | eu-west-2-corp-cathex-io      |   
+
 ```yaml
 environments:
   default:
