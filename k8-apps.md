@@ -8,6 +8,15 @@
 | HELM_VERSION | 2.14.1-r0      |    
 | KUBE_CONTEXT | eu-west-2-corp-cathex-io      |   
 
+## Docker Config
+
+| Name        | Value           | 
+| ------------- |:-------------:| 
+| CF_DOCKER_REPO_URL      | r.cfcr.io/cathex |
+| IMAGE_PULL_SECRET_REGISTRY      | r.cfcr.io      |   
+| IMAGE_PULL_SECRET_PASSWORD | ***** |
+| IMAGE_PULL_SECRET_USERNAME | ***** | 
+
 
 ```yaml
 environments:
