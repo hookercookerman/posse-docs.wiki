@@ -1,3 +1,10 @@
+## Editing With Kubectl
+
+```shell
+kubectl delete virtualservices.networking.istio.io/service2
+https://dwmkerr.com/manipulating-istio-and-other-custom-kubernetes-resources-in-golang/
+```
+
 ## Why Istio
 
 * Routing And Load Balancing
