@@ -1,3 +1,8 @@
+## Terraform applying
+
+GITHUB_TOKEN is not picked up from the GITHUB provider for some reason god knows why
+so I hack it `default_backend_web_app` and I set the `github_webhooks_token` manually
+
 ## Things to Note
 
 On deployment of Atlantis you need to kick a build for the code pipeline to use the Docker 
