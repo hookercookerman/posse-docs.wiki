@@ -1,3 +1,7 @@
+## Notes On Spot Instances for Node groups
+
+https://www.replex.io/blog/the-ultimate-guide-to-deploying-kubernetes-cluster-on-aws-ec2-spot-instances-using-kops-and-eks
+
 ## Geodisc Proxy Command
 
 ```zsh
