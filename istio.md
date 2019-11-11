@@ -1,3 +1,7 @@
+## First install their is a RACE condition
+
+ISTIO_CONFIG_VALIDATION needs to be `false`
+
 ## Editing With Kubectl
 
 ```shell
