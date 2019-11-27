@@ -1,6 +1,7 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
   * [k8](https://github.com/hookercookerman/posse-docs/wiki/k8)
+  * [k8](https://github.com/hookercookerman/posse-docs/wiki/new-arch-eks-setup)
   * [k8-Apps](https://github.com/hookercookerman/posse-docs/wiki/k8-apps)
   * [minikube](https://github.com/hookercookerman/posse-docs/wiki/minikube)
   * [Helmfile](https://github.com/hookercookerman/posse-docs/wiki/Helmfile)
