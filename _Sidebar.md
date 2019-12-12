@@ -1,5 +1,5 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
-  * [CDK](https://github.com/adriantanasa/github-wiki-sidebar/wiki/CDK)
+  * [CDK](https://github.com/hookercookerman/posse-docs/wiki/CDK)
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
   * [k8](https://github.com/hookercookerman/posse-docs/wiki/k8)
   * [eks-new-setup](https://github.com/hookercookerman/posse-docs/wiki/new-arch-eks-setup)
