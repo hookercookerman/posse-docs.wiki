@@ -62,3 +62,69 @@ export class QueueLambdaTopicConstruct extends Construct {
   }
 }
 ```
+
+## Step Function
+
+```yaml
+import { Construct, Duration } from '@aws-cdk/core'
+import { IFunction } from '@aws-cdk/aws-lambda'
+import { Condition, Choice, Fail, Task, Wait, Errors, StateMachine, Succeed, WaitTime } from '@aws-cdk/aws-stepfunctions'
+import { InvokeFunction } from '@aws-cdk/aws-stepfunctions-tasks';
+
+export interface StepfunctionLongProcessProps {
+  submitJobLambda: IFunction,
+  checkJobStateLambda: IFunction
+}
+
+export class StepfunctionLongProcessConstruct extends Construct {
+
+  constructor(parent: Construct, id: string, props: StepfunctionLongProcessProps) {
+    super(parent, id);
+
+    const retryProps = {
+      intervalSeconds: 15,
+      maxAttempts: 3,
+      backoffRate: 2,
+      errors: [Errors.ALL]
+    }
+
+    const failedState = new Fail(this, 'Processing failed', {
+      error: 'Processing failed'
+    })
+
+    const success = new Succeed(this, 'Successful!')
+
+    const submitJob = new Task(this, 'Sumbit job', {
+      task: new InvokeFunction(props.submitJobLambda),
+      inputPath: '$.jobInfo',
+      resultPath: '$.jobState'
+    }).addRetry(retryProps)
+
+    const waitForCompletion = new Wait(this, 'Wait for completion...', {
+      time: WaitTime.duration(Duration.seconds(30))
+    })
+
+    const checkJobState = new Task(this, 'Check job state', {
+      task: new InvokeFunction(props.checkJobStateLambda),
+      inputPath: '$.jobInfo',
+      resultPath: '$.jobState'
+    }).addRetry(retryProps)
+ 
+    const isJobCompleted = new Choice(this, 'Is processing done?')
+
+    const stepsDefinition = submitJob
+      .next(waitForCompletion)
+      .next(checkJobState)
+      .next(isJobCompleted
+        .when(Condition.stringEquals('$.jobState', 'RUNNING'), waitForCompletion)
+        .when(Condition.stringEquals('$.jobState', 'FAILED'), failedState)
+        .when(Condition.stringEquals('$.jobState', 'SUCCESS'), success)
+    )
+
+    new StateMachine(this, 'StateMachine', {
+      definition: stepsDefinition,
+      timeout: Duration.hours(1)
+    })
+  }
+}
+```
