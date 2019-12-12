@@ -128,3 +128,40 @@ export class StepfunctionLongProcessConstruct extends Construct {
   }
 }
 ```
+
+## Cron Example CloudWatch Events
+
+```yaml
+import { Construct, Duration } from '@aws-cdk/core'
+import { Function, S3Code, Runtime } from '@aws-cdk/aws-lambda'
+import { Rule, Schedule } from '@aws-cdk/aws-events'
+import { LambdaFunction } from '@aws-cdk/aws-events-targets';
+
+export interface CronLambdaProps {
+  codeReference: S3Code,
+  handlerFullName: string,
+  lambdaTimeout: number,
+  lambdaMemory: number
+}
+
+export class CronLambdaConstruct extends Construct {
+  constructor(parent: Construct, id: string, props: CronLambdaProps) {
+    super(parent, id);
+
+    const myLambda = new Function(this, 'MyLambda', {
+      runtime: Runtime.JAVA_8,
+      code: props.codeReference,
+      handler: props.handlerFullName,
+      timeout: Duration.seconds(props.lambdaTimeout),
+      memorySize: props.lambdaMemory,
+      reservedConcurrentExecutions: 1
+    })
+
+    new Rule(this, 'MyCronRule', {
+      enabled: true,
+      schedule: Schedule.rate(Duration.minutes(1)),
+      targets: [new LambdaFunction(myLambda)]
+    })
+  }
+}
+```
