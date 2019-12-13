@@ -1,6 +1,7 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
   * [CDK](https://github.com/hookercookerman/posse-docs/wiki/CDK)
   * [Serverless](https://github.com/hookercookerman/posse-docs/wiki/Serverless)
+  * [Lambda](https://github.com/hookercookerman/posse-docs/wiki/Lambda)
   * [Kops General](https://github.com/hookercookerman/posse-docs/wiki/General-Kops-Commands-And-Usages)
   * [k8](https://github.com/hookercookerman/posse-docs/wiki/k8)
   * [eks-new-setup](https://github.com/hookercookerman/posse-docs/wiki/new-arch-eks-setup)
