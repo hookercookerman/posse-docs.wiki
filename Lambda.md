@@ -11,3 +11,7 @@ https://docs.aws.amazon.com/lambda/latest/dg/lambda-x-ray.html
 ## Best Pratices
 
 https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+
+## Middleware made easy
+
+https://janhesters.com/testing-lamba-functions/
