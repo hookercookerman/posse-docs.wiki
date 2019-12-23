@@ -166,6 +166,32 @@ export class CronLambdaConstruct extends Construct {
 }
 ```
 
+### Alarms Deployment
+
+```typescript
+const deploymentGroup = new codedeploy.LambdaDeploymentGroup(stack, 'BlueGreenDeployment', {
+  alias,
+  deploymentConfig: codedeploy.LambdaDeploymentConfig.LINEAR_10PERCENT_EVERY_1MINUTE,
+  alarms: [
+    // pass some alarms when constructing the deployment group
+    new cloudwatch.Alarm(stack, 'Errors', {
+      comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+      threshold: 1,
+      evaluationPeriods: 1,
+      metric: alias.metricErrors()
+    })
+  ]
+});
+ 
+// or add alarms to an existing group
+deploymentGroup.addAlarm(new cloudwatch.Alarm(stack, 'BlueGreenErrors', {
+  comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+  threshold: 1,
+  evaluationPeriods: 1,
+  metric: blueGreenAlias.metricErrors()
+}));
+```
+
 ## Settings Alarms
 
 ```typescript
