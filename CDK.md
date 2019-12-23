@@ -165,3 +165,25 @@ export class CronLambdaConstruct extends Construct {
   }
 }
 ```
+
+## Settings Alarms
+
+```typescript
+from aws_cdk import aws_sns as sns
+from aws_cdk import aws_sns_subscriptions as subs
+from aws_cdk.aws_cloudwatch_actions import SnsAction
+
+
+fn_error_topic = sns.Topic(scope=self, id="some-unique-id")
+fn_error_topic.add_subscription(subs.EmailSubscription("some@email.com"))
+
+#lambda_fn is your lambda created with aws_cdk.aws_lambda.Function
+#of course, change the values according to your needs
+fn_error_alarm = lambda_fn.metric_all_errors().create_alarm(self, "id-for-fn-error-alarm",
+                                                                    threshold=1,
+                                                                    alarm_name="some-alarm-name",
+                                                                    evaluation_periods=10,
+                                                                    period=Duration.minutes(5))
+
+fn_error_alarm.add_alarm_action(SnsAction(fn_error_topic))
+```
