@@ -1,6 +1,7 @@
   * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
   * [CDK](https://github.com/hookercookerman/posse-docs/wiki/CDK)
   * [Control Tower](https://github.com/hookercookerman/posse-docs/wiki/contorl-tower)
+  * [WebScraping](https://github.com/hookercookerman/posse-docs/wiki/web-scraping)
   * [Data Pipeline](https://github.com/hookercookerman/posse-docs/wiki/Data-pipeline)
   * [Serverless](https://github.com/hookercookerman/posse-docs/wiki/Serverless)
   * [CI/CD-SERVERLESS](https://github.com/hookercookerman/posse-docs/wiki/CI/CD)
