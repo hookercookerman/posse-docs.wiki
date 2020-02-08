@@ -1,3 +1,8 @@
+## Good Projects
+
+* https://github.com/sbstjn/cra-serverless
+* https://github.com/cdk-patterns/serverless
+
 ```nodejs
 import * events = require('@cazoo/events');
  
