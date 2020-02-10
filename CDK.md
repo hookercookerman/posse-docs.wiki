@@ -1,3 +1,8 @@
+## Patterns
+
+* SPA lambda render
+  - https://github.com/sbstjn/cra-serverless
+
 ## Example of multi Account Fan Out Via SNS
 
 ```yaml
