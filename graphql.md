@@ -2,6 +2,8 @@
 
 - https://github.com/APIs-guru/graphql-faker
 
+- https://www.freecodecamp.org/news/a-new-approach-to-mocking-graphql-data-1ef49de3d491/
+
 * local testing
 
 ```yaml
