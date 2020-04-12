@@ -222,3 +222,15 @@ fn_error_alarm = lambda_fn.metric_all_errors().create_alarm(self, "id-for-fn-err
 
 fn_error_alarm.add_alarm_action(SnsAction(fn_error_topic))
 ```
+
+### Assume role get our clause
+```zsh
+export CDK_AWS_REGION=ap-southeast-2
+export CDK_AWS_ACCOUNT=$(aws sts get-caller-identity | jq -r .Account)
+export ASSUME_ROLE=$(aws sts assume-role --role-arn arn:aws:iam::$CDK_AWS_ACCOUNT:role/msk-demo-stack-AdminRole38563C57-1PGU4XTWJAHY6 --role-session-name AWSCLI-Session)
+
+export AWS_ACCESS_KEY_ID=$(echo $ASSUME_ROLE | jq -r .Credentials.AccessKeyId)
+export AWS_SESSION_TOKEN=$(echo $ASSUME_ROLE | jq -r .Credentials.SessionToken)
+export AWS_SECRET_ACCESS_KEY=$(echo $ASSUME_ROLE | jq -r .Credentials.SecretAccessKey)
+aws sts get-caller-identity
+```
